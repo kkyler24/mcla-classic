@@ -17,6 +17,9 @@
 .symbol-key li { white-space: nowrap; }
 .symbol-key span { display: inline-block; min-width: 1rem; text-align: center; font-weight: bold; }
 .play-area { min-width: 0; }
+.play-feedback { width: min(100%, 25rem); margin: 0 auto .55rem; padding: .55rem .65rem; border-radius: .55rem; background: #ebfbf8; color: #142f32; }
+.play-feedback p:last-child { margin-bottom: 0; }
+#code-count { white-space: nowrap; }
 .BoardOne { width: min(100%, 25rem); aspect-ratio: 1; margin-inline: auto; display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); }
 .cellBOne { display: grid; place-items: center; padding: 0; min-width: 0; min-height: 0; border: 1px solid #28444a; background: #ecfdf8; cursor: pointer; }
 .cellBOne:focus-visible { outline: 3px solid #121f5f; outline-offset: -4px; z-index: 1; }
