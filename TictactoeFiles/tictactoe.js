@@ -11,6 +11,9 @@ const sides = {
 const status = document.getElementById("letter-status");
 const clearButton = document.getElementById("clear-board");
 const againButton = document.getElementById("play-again");
+const resultDialog = document.getElementById("round-result");
+const resultReplay = document.getElementById("result-replay");
+const resultDismiss = document.getElementById("result-dismiss");
 const controls = Object.entries(shapes).map(([symbol, shape]) => [symbol, document.getElementById(shape + "Button")]);
 const markClasses = Object.values(shapes).flatMap((shape) => [shape, shape + "P"]);
 const readCode = (side) => marks.map((mark) => mark?.side === side ? mark.symbol : "").join("");
@@ -138,12 +141,21 @@ function claimLetter(side) {
   match.collected = true;
   if (sides[side].progress.every(({ collected }) => collected)) winner = side;
   renderProgress();
-  marks.fill(null);
+  if (!winner) marks.fill(null);
   return match.letter.toUpperCase();
 }
 
-function endMessage() {
-  return (winner === "player" ? "You win!" : "The computer wins!") + " Word complete: " + targetWord.toUpperCase() + ".";
+function finishRound() {
+  render();
+  const won = winner === "player";
+  const title = won ? "You win!" : "You lose!";
+  const word = targetWord.toUpperCase();
+  const detail = won ? "You spelled " + word + " first." : "The computer spelled " + word + " first.";
+  status.textContent = title + " " + detail;
+  resultDialog.dataset.outcome = won ? "win" : "loss";
+  document.getElementById("result-title").textContent = title;
+  document.getElementById("result-detail").textContent = detail;
+  resultDialog.showModal();
 }
 
 function takeComputerTurn() {
@@ -173,14 +185,16 @@ cells.forEach((cell, index) => {
     marks[index] = { side: "player", symbol: selectedSymbol };
     const earned = claimLetter("player");
     if (winner) {
-      render();
-      status.textContent = endMessage();
+      finishRound();
       return;
     }
     const computerEarned = takeComputerTurn();
+    if (winner) {
+      finishRound();
+      return;
+    }
     render();
-    status.textContent = winner ? endMessage()
-      : computerEarned ? "The computer collected " + computerEarned + ". New board. You go first."
+    status.textContent = computerEarned ? "The computer collected " + computerEarned + ". New board. You go first."
       : earned ? "You collected " + earned + ". New board. The computer went first."
       : readCode("player").length === 4 ? "No match. Tap a blue shape to remove it, or clear the board. Both sides keep their letters."
       : "Your turn. Read the blue shapes in board order.";
@@ -196,7 +210,8 @@ clearButton.addEventListener("click", () => {
 });
 
 function startGame() {
-  targetWord = secondGradeSW[Math.floor(Math.random() * secondGradeSW.length)];
+  const nextWords = secondGradeSW.filter((word) => word !== targetWord);
+  targetWord = nextWords[Math.floor(Math.random() * nextWords.length)] ?? targetWord;
   for (const side of Object.values(sides)) {
     side.progress = Array.from(targetWord, (letter) => ({ letter, code: alphabetCode[letter], collected: false }));
   }
@@ -208,8 +223,15 @@ function startGame() {
   render();
   status.textContent = "Your turn. Match a code to collect its letter.";
 }
-againButton.addEventListener("click", () => {
+function replay() {
+  if (resultDialog.open) resultDialog.close();
   startGame();
   cells[0].focus();
+}
+againButton.addEventListener("click", replay);
+resultReplay.addEventListener("click", replay);
+resultDismiss.addEventListener("click", () => resultDialog.close());
+resultDialog.addEventListener("close", () => {
+  if (winner) againButton.focus();
 });
 startGame();
