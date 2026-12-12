@@ -13,11 +13,16 @@ const letterBox = document.getElementById("collectionbox");
 const codeBox = document.getElementById("displayBox");
 const status = document.getElementById("letter-status");
 const currentCode = document.getElementById("current-code");
+const codeCount = document.getElementById("code-count");
 const glyphs = { ".": "•", "_": "—", "X": "□" };
 const codeLabel = { ".": "dot", "_": "dash", "X": "space" };
 const formatCode = (code) => Array.from(code, (symbol) => glyphs[symbol]).join("");
-const updateCode = () => { currentCode.textContent = formatCode(readPlayerCode()) || "None yet"; };
+function updateCode(code = readPlayerCode()) {
+  currentCode.textContent = formatCode(code) || "None yet";
+  codeCount.textContent = "(" + code.length + " of 4)";
+}
 let selectedMark = "circleP";
+let correctingCode = false;
 
 for (const shape of ["circle", "dash", "square"]) {
   document.getElementById(shape + "Button").addEventListener("click", () => {
@@ -51,6 +56,7 @@ function emptyCells() {
 }
 
 function clearBoard() {
+  correctingCode = false;
   board.forEach((cell, index) => {
     cell.classList.remove(...allMarks);
     labelCell(cell, index, "empty");
@@ -76,13 +82,23 @@ document.getElementById("clear-board").addEventListener("click", () => {
 
 for (const [index, cell] of board.entries()) {
   cell.addEventListener("click", () => {
-    if (progress.every((entry) => entry.collected) || !emptyCells().includes(cell)) return;
-    if (readPlayerCode().length >= 4) return;
+    if (progress.every((entry) => entry.collected)) return;
+
+    // A bad code pauses the opponent, not the board. Let the player edit their marks.
+    const placedMark = Object.keys(playerMarks).find((mark) => cell.classList.contains(mark));
+    if (correctingCode && placedMark) {
+      cell.classList.remove(placedMark);
+      labelCell(cell, index, "empty");
+      updateCode();
+      status.textContent = "Choose a shape and tap an empty square.";
+      return;
+    }
+    if (!emptyCells().includes(cell) || readPlayerCode().length >= 4) return;
     cell.classList.add(selectedMark);
     labelCell(cell, index, "your " + codeLabel[playerMarks[selectedMark]]);
-    updateCode();
 
     const code = readPlayerCode();
+    updateCode(code);
     const matched = progress.find((entry) => entry.code === code && !entry.collected);
     if (matched) {
       matched.collected = true;
@@ -96,9 +112,13 @@ for (const [index, cell] of board.entries()) {
     }
 
     if (code.length === 4) {
-      status.textContent = "That code did not match a remaining letter. Clear the board to try again.";
+      correctingCode = true;
+      status.textContent = "No match. Tap a blue shape to remove it, or clear the board. You keep your letters.";
       return;
     }
+    status.textContent = correctingCode ? "Adjust your blue shapes, then try the code again." : "Read your blue shapes in board order to match a code.";
+    if (correctingCode) return;
+
     const free = emptyCells();
     if (free.length) {
       const mark = computerMarks[Math.floor(Math.random() * computerMarks.length)];
