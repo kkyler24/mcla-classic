@@ -1,17 +1,26 @@
 # MCLA Classic
 
-[Play the demo](https://kkyler24.github.io/mcla-classic/)
+[Play the Morse code demo](https://kkyler24.github.io/mcla-classic/ttt.html)
 
-Morse Code Learning Academy began as a school project by Ky Kyler and collaborator Jimholy Long. The idea was to use games and Morse code to help students with learning disabilities practice letter recognition, vocabulary, and early reading.
+## Why I built it
 
-## What this project demonstrates
+When I was teaching special education, I used a lot of learning software. I didn’t see much designed around the things my students with learning disabilities were working on: recognizing letters, remembering what they’d just read, and staying with a task long enough to practice it. I wanted to give them another way to work on those skills.
 
-I built the original website from scratch, then used it to prototype a learning game. This demo shows the software engineering fundamentals behind that work: structuring a multipage site, making it usable on phones, implementing game rules and state in JavaScript, giving players feedback as they collect letters, testing the interaction, and deploying a static site.
+I created Morse Code Learning Academy as a school project with Jimholy Long. I designed and built the original site from scratch and used Morse code to turn reading practice into a game. Each letter has a pattern, and matching that pattern reveals a piece of the word.
 
-## About the demo
+## How the demo works
 
-This tic-tac-toe-inspired demo uses Morse code to practice recognizing letters and words. Take turns on a shared board against a computer opponent. Both sides collect letters from the same word and can block each other’s moves. Each side has its own Letter Box, and the first to finish the word wins. A circle is a dot, a dash is a dash, and a square fills an unused spot in a short code.
+You and the computer race to spell the same word. You’re blue, the computer is red, and you each get your own Letter Box. Take turns placing a dot, a dash, or a square in an empty cell. The square stands for a space, so shorter codes still take four shapes on the board. For example, A is `• — □ □`.
 
-## Run locally
+Read your own marks left to right, top to bottom. You can see the computer’s code as it builds it, so if you know what it needs next, you can take that square first. Match a code to earn its letter. The board clears, the other side starts the next round, and both sides keep the letters they’ve earned. First to finish the word wins.
 
-Run `python3 -m http.server 8000` in the repository root and open `http://localhost:8000`. The site runs on GitHub Pages without a database, a build step, or a backend.
+## What I used and why
+
+- **HTML and CSS:** I built the pages and the game board with HTML and styled them with CSS. The board stays square as it shrinks, and the Letter Boxes wrap so the game fits on a phone.
+- **JavaScript:** I used it to handle turns, translate shapes into Morse code, track each side’s letters, and give the computer a way to work on its own code while blocking yours. All of that runs in the browser.
+- **Bootstrap, Font Awesome, and AOS:** Bootstrap handles basic button styling, Font Awesome supplies the footer icons, and AOS adds a little motion to the homepage.
+- **GitHub Pages:** It hosts the demo as a static site. There’s no database or backend to set up.
+
+## Run it locally
+
+From the repository root, run `python3 -m http.server 8000` and open `http://localhost:8000`.
