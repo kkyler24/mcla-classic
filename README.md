@@ -10,7 +10,7 @@ I built the original website from scratch, then used it to prototype a learning 
 
 ## About the demo
 
-This tic-tac-toe-inspired demo uses Morse code to practice recognizing letters and words. Take turns with a beginner computer opponent that can block the squares you need. Match the displayed codes with your blue shapes to collect letters and reveal the word. A circle is a dot, a dash is a dash, and a square fills an unused spot in a short code.
+This tic-tac-toe-inspired demo uses Morse code to practice recognizing letters and words. Take turns on a shared board against a computer opponent. Both sides collect letters from the same word and can block each other’s moves. Each side has its own Letter Box, and the first to finish the word wins. A circle is a dot, a dash is a dash, and a square fills an unused spot in a short code.
 
 ## Run locally
 
