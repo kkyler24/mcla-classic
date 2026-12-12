@@ -1,6 +1,8 @@
-# MCLA Classic: Morse Code Learning Academy
+# MCLA v1.5: Morse Code Learning Academy
 
 [Play the Morse code demo](https://kkyler24.github.io/mcla-classic/ttt.html)
+
+This is the refreshed public demo of the original MCLA site. The React refactor is a separate project planned as MCLA v2.0.
 
 ## Why I built it
 
