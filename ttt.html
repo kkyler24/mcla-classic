@@ -37,8 +37,6 @@
       <div id="collectionbox" class="letter-tiles" aria-labelledby="letterBoxLabel"></div>
       <h2 id="codeBoxLabel">Codes to match</h2>
       <div id="displayBox" class="letter-tiles" aria-labelledby="codeBoxLabel"></div>
-      <p class="letter-help">Your code: <output id="current-code" aria-live="off">None yet</output></p>
-      <p id="letter-status" class="letter-help" role="status">Match a code to collect its letter.</p>
     </section>
     <div class="game-layout">
       <aside class="game-key" aria-labelledby="symbol-key">
@@ -52,6 +50,10 @@
         <p>The square is padding for shorter Morse codes on this fixed board. Match all four symbols in a code to reveal its letter.</p>
       </aside>
       <div class="play-area">
+        <div class="play-feedback">
+          <p class="letter-help">Your code: <output id="current-code" aria-live="off">None yet</output> <span id="code-count">(0 of 4)</span></p>
+          <p id="letter-status" class="letter-help" role="status">Match a code to collect its letter.</p>
+        </div>
         <div class="BoardOne" id="BoardOne" role="group" aria-label="Game board">
           <button type="button" class="cellBOne" data-cell aria-label="Row 1, column 1, empty"></button>
           <button type="button" class="cellBOne" data-cell aria-label="Row 1, column 2, empty"></button>
