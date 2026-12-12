@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; frame-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Amatic+SC:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css"  href="TictactoeFiles/tictactoe.css" />
+    <title>MCLA Tic Tac Toe</title>
+    <script src="TictactoeFiles/Alphabetconvert.js" defer></script>
+    <script src="TictactoeFiles/tictactoe.js" defer></script>
+</head>
+
+<body id="section1">
+    <div class="shadow">
+        <nav id="navTTT" class="shadow navbar navbar-light bg-light ">
+            <!-- Image Logo -->
+             <a id="navtext" class="navbar-brand">
+                <img src="assets/pictures/LogoText.png" alt="MCLA LOGO"   height="63.99" width="166.09">
+              </a>
+              <!-- end of logo -->
+              <div id="nabB" class="navbuttons mr-1"> 
+                <button id="gamesBtn" type="button" class="btn btn-danger navbuttons">
+                    <a href="index.html">Main</a></button>
+
+                <button id="TTT" type="button" class="btn btn-info navbuttons">
+                    <a href="ttt.html">Tic Tac Toe</a></button>
+
+                </div>
+            </nav>
+        </div>
+
+    <div id="bG" class="flex-container centered">  
+ <div id="h1TTT" class=" flex-container "><h1>Tic Tac Toe</h1></div>
+ <section class="letter-panel" aria-label="Word progress">
+    <p id="letterBoxLabel">Letter Box</p>
+    <div id="collectionbox" class="letter-tiles" aria-labelledby="letterBoxLabel"></div>
+    <p id="codeBoxLabel">Codes to match</p>
+    <div id="displayBox" class="letter-tiles" aria-labelledby="codeBoxLabel"></div>
+    <p class="letter-help">Choose a shape and place it on the board. Your shapes read left to right, top to bottom.</p>
+    <p id="letter-status" class="letter-help" role="status">Match a code to collect its letter.</p>
+ </section>
+ <div class="flex-container">
+    <div class="BoardOne" id="BoardOne">
+        <div class="rowOne cellBOne" data-cell></div>
+        <div class="rowOne cellBOne" data-cell></div>
+        <div class="rowOne cellBOne" data-cell></div>
+        <div class="rowOne cellBOne" data-cell></div>
+        <div class="rowTwo cellBOne" data-cell></div>
+        <div class="rowTwo cellBOne" data-cell></div>
+        <div class="rowTwo cellBOne" data-cell></div>
+        <div class="rowTwo cellBOne" data-cell></div>
+        <div class="rowThree cellBOne" data-cell></div>
+        <div class="rowThree cellBOne" data-cell></div>
+        <div class="rowThree cellBOne" data-cell></div>
+        <div class="rowThree cellBOne" data-cell></div>
+        <div class="rowFour cellBOne" data-cell></div>
+        <div class="rowFour cellBOne" data-cell></div>
+        <div class="rowFour cellBOne" data-cell></div>
+        <div class="rowFour cellBOne" data-cell></div>
+    </div>
+</div>
+
+ <div class="flex-container">
+    <div id="buttonChoice" class="">
+        <button id="circleButton" type="button" class="btn btn-dark"><div class="circleButton "><div></div>Circle</button>
+        <button id="dashButton" type="button" class="btn btn-dark"><div class="dashButton"><div></div>Dash</button>
+        <button id="squareButton" type="button" class="btn btn-dark"><div class="squareButton"><div></div>Square</button>
+    </div>
+   </div>
+
+</div> 
+
+
+    <!-- footer -->
+   
+        <footer id="footer" class="text-center">
+            <div class="footer-above">
+                <div class="blank-flex-container-1"></div>
+                <div id="footerFlex" class="footer-flex-container-main">
+                    <h3 id="textChange">Follow the action with Us!</h3>
+                    <ul id="linksColor" class="list-inline" >
+                        <li>
+                            <a href="https://www.instagram.com" class="btn-social btn-outline"><i
+                                    class="fa fa-fw fa-instagram"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://twitter.com" class="btn-social btn-outline"><i
+                                    class="fa fa-fw fa-twitter"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com" class="btn-social btn-outline"><i
+                                    class="fa fa-fw fa-linkedin"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://github.com" class="btn-social btn-outline"><i
+                                    class="fa fa-fw fa-github"></i></a>
+                        </li>
+                    </ul>
+                    <p><a href="https://github.com/kkyler24/mcla-classic">Source code</a> · <a href="LICENSE">AGPL-3.0 license</a></p>
+                </div>
+                <div class="blank-flex-container-2"></div>
+    
+            </div>
+    
+        </footer>
+    <!-- Bootstrap JQ -->
+    
+
+</body>
+</html>
+
