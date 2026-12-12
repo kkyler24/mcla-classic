@@ -16,7 +16,7 @@ I created MCLA as a school project with Jimholy Long. I designed the user experi
 
 You and the computer race to spell the same word. You’re blue, the computer is red, and you each get your own Letter Box. Take turns placing a dot, a dash, or a square in an empty cell. The square stands for a space, so shorter codes still take four shapes on the board. For example, A is `• — □ □`.
 
-Read your own marks left to right, top to bottom. You can see the computer’s code as it builds it, so if you know what it needs next, you can take that square first. Match a code to earn its letter. The board clears, the other side starts the next round, and both sides keep the letters they’ve earned. First to finish the word wins.
+Read your own marks left to right, top to bottom. You can see the computer’s code as it builds it, so if you know what it needs next, you can take that square first. Match a code to earn its letter. Between letters, the board clears, the other side goes first, and both sides keep the letters they’ve earned. First to finish the word wins. The final score stays up until you choose to play again.
 
 ## What I used and why
 

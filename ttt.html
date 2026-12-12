@@ -45,26 +45,7 @@
       </section>
     </div>
     <div class="game-layout">
-      <section class="game-key" aria-labelledby="symbol-key">
-        <h2 id="symbol-key">How to play</h2>
-        <ul class="symbol-key">
-          <li><span aria-hidden="true">•</span> Circle = dot</li>
-          <li><span aria-hidden="true">—</span> Dash = dash</li>
-          <li><span aria-hidden="true">□</span> Square = space</li>
-        </ul>
-        <p><strong>First to spell the word wins.</strong> You’re blue. The computer is red. You each have your own Letter Box.</p>
-        <ol class="play-steps">
-          <li><strong>Build a code.</strong> Take turns placing shapes in empty squares. Read your blue marks left to right, top to bottom. Use squares to pad short codes to four shapes.</li>
-          <li><strong>Block the computer.</strong> Watch its red code. If you see a square it needs, take it first. It can block you too.</li>
-          <li><strong>Collect letters.</strong> A match adds a letter to that side’s box. The board clears, both sides keep their letters, and the other side goes first.</li>
-        </ol>
-      </section>
       <div class="play-area">
-        <div class="play-feedback">
-          <p class="letter-help">Your code: <output id="current-code" aria-live="off">None yet</output> <span id="code-count">(0 of 4)</span></p>
-          <p id="letter-status" class="letter-help" role="status">Your turn. Match a code to collect its letter.</p>
-          <p class="letter-help">Computer code: <output id="computer-code">None yet</output></p>
-        </div>
         <div class="BoardOne" id="BoardOne" role="group" aria-label="Game board">
           <button type="button" class="cellBOne" data-cell aria-label="Row 1, column 1, empty"></button>
           <button type="button" class="cellBOne" data-cell aria-label="Row 1, column 2, empty"></button>
@@ -88,10 +69,39 @@
           <button id="dashButton" type="button" class="btn btn-dark" aria-pressed="false"><span aria-hidden="true">—</span> Dash</button>
           <button id="squareButton" type="button" class="btn btn-dark" aria-pressed="false"><span aria-hidden="true">□</span> Square</button>
         </div>
+        <div class="play-feedback">
+          <p class="letter-help">Your code: <output id="current-code" aria-live="off">None yet</output> <span id="code-count">(0 of 4)</span></p>
+          <p id="letter-status" class="letter-help" role="status">Your turn. Match a code to collect its letter.</p>
+          <p class="letter-help">Computer code: <output id="computer-code">None yet</output></p>
+        </div>
         <button id="clear-board" type="button" class="btn btn-light clear-board">Clear board</button>
         <button id="play-again" type="button" class="btn btn-light clear-board" hidden>Play again</button>
       </div>
+      <section class="game-key" aria-labelledby="symbol-key">
+        <h2 id="symbol-key">How to play</h2>
+        <ul class="symbol-key">
+          <li><span aria-hidden="true">•</span> Circle = dot</li>
+          <li><span aria-hidden="true">—</span> Dash = dash</li>
+          <li><span aria-hidden="true">□</span> Square = space</li>
+        </ul>
+        <p><strong>First to spell the word wins.</strong> You’re blue. The computer is red. You each have your own Letter Box.</p>
+        <ol class="play-steps">
+          <li><strong>Build a code.</strong> Take turns placing shapes in empty squares. Read your blue marks left to right, top to bottom. Use squares to pad short codes to four shapes.</li>
+          <li><strong>Block the computer.</strong> Watch its red code. If you see a square it needs, take it first. It can block you too.</li>
+          <li><strong>Collect letters.</strong> A match adds a letter to that side’s box. Between letters, the board clears and the other side goes first. The final board stays up until you play again.</li>
+        </ol>
+      </section>
     </div>
+    <dialog id="round-result" aria-labelledby="result-title" aria-describedby="result-detail">
+      <div class="result-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2 id="result-title"></h2>
+      <p id="result-detail"></p>
+      <p>Play another word?</p>
+      <div class="result-actions">
+        <button id="result-replay" type="button" class="btn btn-dark" autofocus>Play again</button>
+        <button id="result-dismiss" type="button" class="btn btn-light">View board</button>
+      </div>
+    </dialog>
   </main>
   <footer id="footer" class="text-center">
             <div class="footer-above">
