@@ -22,13 +22,24 @@ const resultReplay = document.getElementById("result-replay");
 const resultDismiss = document.getElementById("result-dismiss");
 const controls = Object.entries(shapes).map(([symbol, shape]) => [symbol, document.getElementById(shape + "Button")]);
 const markClasses = Object.values(shapes).flatMap((shape) => [shape, shape + "P"]);
-const ownedCells = (side) => marks.flatMap((mark, index) => mark?.side === side ? [index] : []);
-function previewCode(side) {
-  const own = ownedCells(side);
-  const line = lines.find((candidate) => own.every((index) => candidate.includes(index)));
-  if (!line) return "Not in one line";
-  const code = line.map((index) => marks[index]?.side === side ? marks[index].symbol : "").join("");
-  return formatCode(code) || "None yet";
+function previewLine(side) {
+  const plans = plansFor(side);
+  const bestPlan = plans.reduce((best, plan) => !best || plan.moves.length < best.moves.length ? plan : best, null);
+  let line = bestPlan?.line;
+  if (!line) {
+    // Show an unblocked attempt, even if its shapes don't yet match a target code.
+    let bestCount = 0;
+    for (const candidate of lines) {
+      if (candidate.some((index) => marks[index] && marks[index].side !== side)) continue;
+      const count = candidate.filter((index) => marks[index]?.side === side).length;
+      if (count > bestCount) {
+        line = candidate;
+        bestCount = count;
+      }
+    }
+  }
+  const code = (line ?? []).map((index) => marks[index]?.side === side ? marks[index].symbol : "").join("");
+  return { code: formatCode(code) || "None yet", count: code.length };
 }
 const formatCode = (code) => Array.from(code, (symbol) => glyphs[symbol]).join("");
 let targetWord;
@@ -58,9 +69,10 @@ function render() {
     cell.setAttribute("aria-label", "Row " + (1 + Math.floor(i / 4)) + ", column " + (1 + i % 4) + ", " + label);
     cell.disabled = Boolean(winner);
   });
-  document.getElementById("current-code").textContent = previewCode("player");
-  document.getElementById("code-count").textContent = "(" + ownedCells("player").length + " of 4)";
-  document.getElementById("computer-code").textContent = previewCode("computer");
+  const playerLine = previewLine("player");
+  document.getElementById("current-code").textContent = playerLine.code;
+  document.getElementById("code-count").textContent = "(" + playerLine.count + " of 4)";
+  document.getElementById("computer-code").textContent = previewLine("computer").code;
   clearButton.disabled = Boolean(winner);
   againButton.hidden = !winner;
   for (const [, control] of controls) control.disabled = Boolean(winner);
@@ -88,48 +100,38 @@ function renderProgress() {
 
 // A beginner plan must be a straight line using only one side's symbols.
 function plansFor(side) {
-  const own = ownedCells(side);
   const codes = new Set(sides[side].progress.filter((entry) => !entry.collected).map((entry) => entry.code));
   const plans = [];
   for (const line of lines) {
-    if (!own.every((index) => line.includes(index))) continue;
     for (const code of codes) {
       if (!line.every((index, i) => !marks[index] ||
         (marks[index].side === side && marks[index].symbol === code[i]))) continue;
-      plans.push(line.flatMap((index, i) => marks[index] ? [] : [{ index, symbol: code[i] }]));
+      plans.push({ line, moves: line.flatMap((index, i) => marks[index] ? [] : [{ index, symbol: code[i] }]) });
     }
   }
   return plans;
 }
 
 function computerMove() {
-  const own = ownedCells("computer");
-  const playerThreats = new Set(plansFor("player").filter((plan) => plan.length === 1).map(([move]) => move.index));
+  const free = marks.flatMap((mark, index) => mark ? [] : [index]);
+  if (!free.length) return;
+  const playerThreats = new Set(plansFor("player").filter(({ moves }) => moves.length === 1).map(({ moves }) => moves[0].index));
   const candidates = new Map();
-  for (const plan of plansFor("computer")) {
-    for (const move of plan) {
+  for (const { moves } of plansFor("computer")) {
+    for (const move of moves) {
       const key = move.index + ":" + move.symbol;
-      const choice = candidates.get(key) || { ...move, paths: 0, finishes: false };
+      const choice = candidates.get(key) || { ...move, paths: 0, remaining: 4 };
       choice.paths++;
-      choice.finishes ||= plan.length === 1;
+      choice.remaining = Math.min(choice.remaining, moves.length);
       candidates.set(key, choice);
     }
   }
   if (!candidates.size) {
-    // Repair a blocked line by removing a red mark, never an opponent's mark.
-    let bestIndex = own[0];
-    let bestPaths = -1;
-    for (const index of own) {
-      const mark = marks[index];
-      marks[index] = null;
-      const paths = plansFor("computer").length;
-      marks[index] = mark;
-      if (paths > bestPaths) {
-        bestPaths = paths;
-        bestIndex = index;
-      }
-    }
-    if (bestIndex !== undefined) marks[bestIndex] = null;
+    // No red code can be completed here. Keep every mark and play an empty cell.
+    const blockingSpots = free.filter((index) => playerThreats.has(index));
+    const choices = blockingSpots.length ? blockingSpots : free;
+    const index = choices[Math.floor(Math.random() * choices.length)];
+    marks[index] = { side: "computer", symbol: "." };
     return;
   }
   // Beginner difficulty: pursue its own code and only sometimes notice a block.
@@ -137,7 +139,7 @@ function computerMove() {
   let best = -Infinity;
   let tied = [];
   for (const move of candidates.values()) {
-    const score = (move.finishes ? 100 : 0) + (tryBlock && playerThreats.has(move.index) ? 20 : 0) + move.paths;
+    const score = (move.remaining === 1 ? 100 : 0) + (tryBlock && playerThreats.has(move.index) ? 20 : 0) + (4 - move.remaining) * 6 + move.paths;
     if (score > best) {
       best = score;
       tied = [move];
@@ -153,10 +155,10 @@ function claimLetter(side) {
   // Future advanced mode (not active): matching another player's exact dot or
   // dash could steal a move; a square could block rather than steal.
   // Beginner mode never borrows a symbol. All four cells must have one owner.
-  const line = lines.find((cells) => cells.every((index) => marks[index]?.side === side));
-  if (!line) return "";
-  const code = line.map((index) => marks[index].symbol).join("");
-  const match = sides[side].progress.find((entry) => !entry.collected && entry.code === code);
+  const completedCodes = new Set(lines
+    .filter((line) => line.every((index) => marks[index]?.side === side))
+    .map((line) => line.map((index) => marks[index].symbol).join("")));
+  const match = sides[side].progress.find((entry) => !entry.collected && completedCodes.has(entry.code));
   if (!match) return "";
   match.collected = true;
   if (sides[side].progress.every(({ collected }) => collected)) winner = side;
@@ -186,7 +188,6 @@ function takeComputerTurn() {
 cells.forEach((cell, index) => {
   cell.addEventListener("click", () => {
     if (winner) return;
-    const markCount = ownedCells("player").length;
     if (marks[index]?.side === "player") {
       // Repositioning your own mark is allowed; a replacement placement uses a turn.
       marks[index] = null;
@@ -195,11 +196,9 @@ cells.forEach((cell, index) => {
       return;
     }
     if (marks[index]) {
-      status.textContent = "That square belongs to the computer. Choose an empty one.";
-      return;
-    }
-    if (markCount === 4) {
-      status.textContent = "No match. Tap one of your shapes to remove it, or clear the board. Both sides keep their letters.";
+      status.textContent = marks.every(Boolean)
+        ? "Board full. Clear it to start a fresh board. Both sides keep their letters."
+        : "That square belongs to the computer. Choose an empty one.";
       return;
     }
     marks[index] = { side: "player", symbol: selectedSymbol };
@@ -216,7 +215,7 @@ cells.forEach((cell, index) => {
     render();
     status.textContent = computerEarned ? "The computer collected " + computerEarned + ". New board. You go first."
       : earned ? "You collected " + earned + ". New board. The computer went first."
-      : ownedCells("player").length === 4 ? "No match. Tap one of your shapes to remove it, or clear the board. Both sides keep their letters."
+      : marks.every(Boolean) ? "Board full. Clear it to start a fresh board. Both sides keep their letters."
       : "Your turn. Build a straight line with your own shapes.";
   });
 });
