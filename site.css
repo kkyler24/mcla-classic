@@ -1,0 +1,19 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: #142f32; font: 1rem/1.55 system-ui, sans-serif; overflow-wrap: break-word; }
+img { display: block; max-inline-size: 100%; block-size: auto; }
+h1, h2, h3 { line-height: 1.15; }
+h1 { font: 700 clamp(2.1rem, 6vw, 4.25rem)/1.05 'Amatic SC', system-ui, sans-serif; }
+h2 { font: 700 clamp(1.65rem, 4.4vw, 2.55rem)/1.12 'Amatic SC', system-ui, sans-serif; }
+h3 { font-size: clamp(1.1rem, 2.8vw, 1.45rem); }
+.site-header { background: #fbfbfb; box-shadow: 0 2px 7px #142f3229; }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; max-width: 76rem; margin-inline: auto; padding: .5rem clamp(.65rem, 4vw, 2rem); }
+.brand { flex: 0 1 auto; }
+.brand img { width: clamp(7rem, 24vw, 10.375rem); }
+.site-nav-links { display: flex; flex-wrap: wrap; gap: .4rem; }
+.site-nav-links .btn { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(.9rem, 3.1vw, 1rem); }
+#footer { background: #fbfbfb; text-align: center; padding: 1.25rem .9rem; }
+#footerFlex { max-width: 40rem; margin-inline: auto; }
+#linksColor { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem; margin-block: .75rem; padding: 0; }
+.btn-social { display: grid; place-items: center; min-inline-size: 44px; min-block-size: 44px; color: #142f32; text-decoration: none; }
+#footer p a { color: #12536a; }
+@media (max-width: 360px) { .site-nav { justify-content: center; } }
