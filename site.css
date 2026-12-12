@@ -17,3 +17,5 @@ h3 { font-size: clamp(1.1rem, 2.8vw, 1.45rem); }
 .btn-social { display: grid; place-items: center; min-inline-size: 44px; min-block-size: 44px; color: #142f32; text-decoration: none; }
 #footer p a { color: #12536a; }
 @media (max-width: 360px) { .site-nav { justify-content: center; } }
+
+.release-version { display: inline-block; margin-block: 0 .6rem; padding: .2rem .6rem; border: 1px solid #cde8e5; border-radius: 999px; background: #f3fffc; color: #142f32; font: 700 .8rem/1.35 system-ui, sans-serif; }
