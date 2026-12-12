@@ -79,9 +79,9 @@
           <button id="squareButton" type="button" class="btn btn-dark" aria-pressed="false"><span aria-hidden="true">□</span> Square</button>
         </div>
         <div class="play-feedback">
-          <p class="letter-help">Your code: <output id="current-code" aria-live="off">None yet</output> <span id="code-count">(0 of 4)</span></p>
+          <p class="letter-help">Your line: <output id="current-code" aria-live="off">None yet</output> <span id="code-count">(0 of 4)</span></p>
           <p id="letter-status" class="letter-help" role="status">Your turn. Match a code to collect its letter.</p>
-          <p class="letter-help">Computer code: <output id="computer-code">None yet</output></p>
+          <p class="letter-help">Computer line: <output id="computer-code">None yet</output></p>
         </div>
         <button id="clear-board" type="button" class="btn btn-light clear-board">Clear board</button>
         <button id="play-again" type="button" class="btn btn-light clear-board" hidden>Play again</button>
@@ -96,8 +96,8 @@
         <p><strong>First to spell the word wins.</strong> Pick your color. The computer is always red. You each have your own Letter Box.</p>
         <ol class="play-steps">
           <li><strong>Build a code.</strong> Place four of your own shapes in a row, column, or diagonal. Read rows left to right, and columns and diagonals from the top down. Use square symbols to pad short codes.</li>
-          <li><strong>Block the computer.</strong> Take an empty spot in the computer’s line to block it. Mixed colors never count as a code, no matter which shapes you use.</li>
-          <li><strong>Collect letters.</strong> A match adds a letter to that side’s box. Between letters, the board clears and the other side goes first. The final board stays up until you play again.</li>
+          <li><strong>Block the computer.</strong> Take an empty spot in the computer’s line to block it. A blocked line stays on the board. You can start another line in empty spots. Mixed colors never count.</li>
+          <li><strong>Collect letters.</strong> A match adds a letter to that side’s box. Between letters, the board clears and the other side goes first. If the board fills, clear it to keep playing with the same letters. The final board stays up until you play again.</li>
         </ol>
       </section>
     </div>
