@@ -30,8 +30,17 @@
       </div>
     </nav>
   </header>
-  <main id="bG">
+  <main id="bG" data-player-color="blue">
     <h1>Tic Tac Toe</h1>
+    <div class="player-palette">
+      <label for="player-color">Your color</label>
+      <select id="player-color">
+        <option value="blue">Blue</option>
+        <option value="purple">Purple</option>
+        <option value="green">Green</option>
+      </select>
+      <span class="computer-color">Computer: red</span>
+    </div>
     <div class="race-progress" aria-label="Letter race">
       <section class="letter-panel player-panel" aria-labelledby="player-heading">
         <h2 id="player-heading">Your letters <span id="player-score" class="race-score"></span></h2>
@@ -84,10 +93,10 @@
           <li><span aria-hidden="true">—</span> Dash = dash</li>
           <li><span aria-hidden="true">□</span> Square = space</li>
         </ul>
-        <p><strong>First to spell the word wins.</strong> You’re blue. The computer is red. You each have your own Letter Box.</p>
+        <p><strong>First to spell the word wins.</strong> Pick your color. The computer is always red. You each have your own Letter Box.</p>
         <ol class="play-steps">
-          <li><strong>Build a code.</strong> Take turns placing shapes in empty squares. Read your blue marks left to right, top to bottom. Use squares to pad short codes to four shapes.</li>
-          <li><strong>Block the computer.</strong> Watch its red code. If you see a square it needs, take it first. It can block you too.</li>
+          <li><strong>Build a code.</strong> Place four of your own shapes in a row, column, or diagonal. Read rows left to right, and columns and diagonals from the top down. Use square symbols to pad short codes.</li>
+          <li><strong>Block the computer.</strong> Take an empty spot in the computer’s line to block it. Mixed colors never count as a code, no matter which shapes you use.</li>
           <li><strong>Collect letters.</strong> A match adds a letter to that side’s box. Between letters, the board clears and the other side goes first. The final board stays up until you play again.</li>
         </ol>
       </section>
