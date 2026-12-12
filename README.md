@@ -1,19 +1,23 @@
 # MCLA Classic
 
-The original Morse Code Learning Academy site, a school project by Ky Kyler and collaborator Jimholy Long. This December 2026 static release restores the letter collection in the original tic-tac-toe game and removes the retired Heroku and database setup. It is not the React remake.
+[Play the demo](https://kkyler24.github.io/mcla-classic/)
 
-## Play
+Morse Code Learning Academy began as a school project by Ky Kyler and collaborator Jimholy Long. The idea was to use games and Morse code to help students with learning disabilities practice letter recognition, vocabulary, and early reading.
 
-Choose a shape, then place it on the board. Read your shapes left to right and top to bottom to match a target code. The Letter Box reveals each letter you earn. The unfinished Unity prototype isn’t included in this public release.
+## What this project demonstrates
 
-## Preview
+I built the original website from scratch, then used it to prototype a learning game. This demo shows the software engineering fundamentals behind that work: structuring a multipage site, making it usable on phones, implementing game rules and state in JavaScript, giving players feedback as they collect letters, testing the interaction, and deploying a static site.
 
-Run `python3 -m http.server 8000` in this folder and open `http://localhost:8000`.
+## What's playable
 
-## Publish
+The tic-tac-toe-inspired Morse game is a work-in-progress demo. Match a code to reveal a letter, and collect every letter to complete the word. Circle means dot, dash means dash, and square adds a space to pad short codes on the fixed board. Read your blue marks left to right, top to bottom; the computer's red marks do not count.
 
-Use a new public GitHub repository called `mcla-classic`, not a fork or a clone of the old repo. Upload the contents of this folder, with `index.html` at the top level. In Settings → Pages, choose Deploy from a branch, select `main` and `/ (root)`, then save. Keep the legacy repository private.
+The Unity racing prototype is not part of this release. It can return once the game is ready. The React remake is a separate project.
+
+## Run locally
+
+Run `python3 -m http.server 8000` in the repository root and open `http://localhost:8000`. The site runs on GitHub Pages without a database, a build step, or a backend.
 
 ## Source and license
 
-The original software license is preserved in `LICENSE` (AGPL-3.0); the software is provided without warranty. External styles, fonts and photographs retain their respective licenses.
+The original software license is preserved in [LICENSE](LICENSE) (AGPL-3.0). The software is provided without warranty. External styles, fonts, and photographs retain their respective licenses.
