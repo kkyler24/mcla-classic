@@ -1,26 +1,32 @@
-# MCLA
-  The MorseCode Learning Academy (MCLA) is a website dedicated to teaching students with learning disabilities(LD) vocabulary, and basic reading skills, using gamification and Morse Code. I realized that there is a need for technology that focuses on the characteristics of learning disabilities. Which include but not limited to:
- 
- •	Short Term memory
- •	Letter recognition
- •	Short attention
- •	Executive function processing 
-As a Special education teacher, I have used various instructional technology software’s that help leaning but very few were inclusive of LD. This software aims to close that gap one game at a time. 
+# MCLA Classic: Morse Code Learning Academy
 
-Primary role: 
-  •	Creator
-  •	UX/UI designer and developer of website and both game applications, 
+[Play the Morse code demo](https://kkyler24.github.io/mcla-classic/ttt.html)
 
-Primary Software used: 
-  •	Unity
-     o	C# 
-  • JavaScript 
-  •	Python Machine Learning A.I
-  •	 MySQL
-  •	Travis
-  •	Heroku
-  •	Express
-  
-Project Link:https://mcla1.herokuapp.com/
+## Why I built it
 
+MCLA started as a game I played with my students when I taught special education. I wanted to see what would happen if students with learning disabilities could practice the sounds of letters without having to recognize the printed alphabet first. Morse code gave us a way in: students could start with dots and dashes, then connect the patterns to letters and words.
 
+What stuck with me was hearing my students sound out letters and seeing how much fun they had reading Morse code. We paired the game with regular alphabet instruction, and I saw some of my students have an easier time reading. A lot of the learning software I’d used didn’t give students another way in when letter recognition, short-term memory, attention, or keeping track of steps got in the way. That’s what I wanted to show with this demo.
+
+## My role
+
+I created MCLA as a school project with Jimholy Long. I designed the user experience and interface, built the original website from scratch, and developed both of the original games. This website is a demo of the approach I tried in my classroom.
+
+## How the demo works
+
+You and the computer race to spell the same word. You’re blue, the computer is red, and you each get your own Letter Box. Take turns placing a dot, a dash, or a square in an empty cell. The square stands for a space, so shorter codes still take four shapes on the board. For example, A is `• — □ □`.
+
+Read your own marks left to right, top to bottom. You can see the computer’s code as it builds it, so if you know what it needs next, you can take that square first. Match a code to earn its letter. The board clears, the other side starts the next round, and both sides keep the letters they’ve earned. First to finish the word wins.
+
+## What I used and why
+
+- **HTML and CSS:** I built the pages and the game board with HTML and styled them with CSS. The board stays square as it shrinks, and the Letter Boxes wrap so the game fits on a phone.
+- **JavaScript:** I used it to handle turns, translate shapes into Morse code, track each side’s letters, and give the computer a way to work on its own code while blocking yours. All of that runs in the browser.
+- **Bootstrap, Font Awesome, and AOS:** Bootstrap handles basic button styling, Font Awesome supplies the footer icons, and AOS adds a little motion to the homepage.
+- **GitHub Pages:** It hosts the demo as a static site. There’s no database or backend to set up.
+
+The original school project also included Unity and C#, Python for machine-learning work, Express and MySQL, and Travis CI. Those tools aren’t required to run this version of the demo.
+
+## Run it locally
+
+From the repository root, run `python3 -m http.server 8000` and open `http://localhost:8000`.
