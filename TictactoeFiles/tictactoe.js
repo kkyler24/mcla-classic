@@ -49,6 +49,10 @@ const formatCode = (code) => Array.from(code, (symbol) => glyphs[symbol]).join("
 let targetWord;
 let selectedSymbol = ".";
 let winner = null;
+let lastScore = null;
+const scorePanel = document.getElementById("letter-confirmation");
+const scoreDetail = document.getElementById("earned-letter-detail");
+const nextLetter = document.getElementById("next-letter");
 
 const playerColor = document.getElementById("player-color");
 playerColor.addEventListener("change", () => {
@@ -71,15 +75,17 @@ function render() {
     if (mark) cell.classList.add(shapes[mark.symbol] + (mark.side === "player" ? "P" : ""));
     const label = mark ? (mark.side === "player" ? "your " : "computer ") + names[mark.symbol] : "empty";
     cell.setAttribute("aria-label", "Row " + (1 + Math.floor(i / 4)) + ", column " + (1 + i % 4) + ", " + label);
-    cell.disabled = Boolean(winner);
+    cell.classList.toggle("scoring-cell", Boolean(lastScore?.line.includes(i)));
+    cell.disabled = Boolean(lastScore || winner);
   });
   const playerLine = previewLine("player");
   document.getElementById("current-code").textContent = playerLine.code;
   document.getElementById("code-count").textContent = "(" + playerLine.count + " of 4)";
   document.getElementById("computer-code").textContent = previewLine("computer").code;
-  clearButton.disabled = Boolean(winner);
+  clearButton.disabled = Boolean(lastScore || winner);
   againButton.hidden = !winner;
-  for (const [, control] of controls) control.disabled = Boolean(winner);
+  scorePanel.hidden = !lastScore || Boolean(winner);
+  for (const [, control] of controls) control.disabled = Boolean(lastScore || winner);
 }
 
 function renderProgress() {
@@ -136,7 +142,7 @@ function computerMove() {
     const choices = blockingSpots.length ? blockingSpots : free;
     const index = choices[Math.floor(Math.random() * choices.length)];
     marks[index] = { side: "computer", symbol: "." };
-    return;
+    return index;
   }
   // Beginner difficulty: pursue its own code and only sometimes notice a block.
   const tryBlock = playerThreats.size > 0 && Math.random() < 0.35;
@@ -153,22 +159,51 @@ function computerMove() {
   }
   const { index, symbol } = tied[Math.floor(Math.random() * tied.length)];
   marks[index] = { side: "computer", symbol };
+  return index;
 }
 
-function claimLetter(side) {
-  // Future advanced mode (not active): matching another player's exact dot or
-  // dash could steal a move; a square could block rather than steal.
-  // Beginner mode never borrows a symbol. All four cells must have one owner.
-  const completedCodes = new Set(lines
-    .filter((line) => line.every((index) => marks[index]?.side === side))
-    .map((line) => line.map((index) => marks[index].symbol).join("")));
-  const match = sides[side].progress.find((entry) => !entry.collected && completedCodes.has(entry.code));
-  if (!match) return "";
-  match.collected = true;
-  if (sides[side].progress.every(({ collected }) => collected)) winner = side;
-  renderProgress();
-  if (!winner) marks.fill(null);
-  return match.letter.toUpperCase();
+function claimLetter(side, placedIndex) {
+  // Beginner mode: only the newly placed mark can complete a score.
+  // Every cell must belong to the claimant and match in board reading order.
+  if (placedIndex === undefined) return null;
+  for (const line of lines) {
+    if (!line.includes(placedIndex) || !line.every((index) => marks[index]?.side === side)) continue;
+    const code = line.map((index) => marks[index].symbol).join("");
+    const match = sides[side].progress.find((entry) => !entry.collected && entry.code === code);
+    if (!match) continue;
+    match.collected = true;
+    if (sides[side].progress.every(({ collected }) => collected)) winner = side;
+    renderProgress();
+    return { side, line, code, letter: match.letter.toUpperCase() };
+  }
+  return null;
+}
+
+// Future advanced mode could add stealing; beginner play never borrows a mark.
+function lineName([first, second]) {
+  switch (second - first) {
+    case 1: return "row " + (1 + Math.floor(first / 4));
+    case 4: return "column " + (1 + first % 4);
+    case 5: return "diagonal from top left";
+    default: return "diagonal from top right";
+  }
+}
+
+function scoreMessage({ side, line, code, letter }) {
+  const who = side === "player" ? "You collected " : "The computer collected ";
+  return who + letter + " (" + formatCode(code) + ") on " + lineName(line) + ".";
+}
+
+function showScore(score) {
+  lastScore = score;
+  if (winner) {
+    finishRound();
+    return;
+  }
+  scoreDetail.textContent = scoreMessage(score);
+  status.textContent = scoreDetail.textContent + " Tap Next letter when you're ready.";
+  render();
+  nextLetter.focus({ preventScroll: true });
 }
 
 function finishRound() {
@@ -180,28 +215,29 @@ function finishRound() {
   status.textContent = title + " " + detail;
   resultDialog.dataset.outcome = won ? "win" : "loss";
   document.getElementById("result-title").textContent = title;
-  document.getElementById("result-detail").textContent = detail;
+  document.getElementById("result-detail").textContent = detail + " " + scoreMessage(lastScore);
   resultDialog.showModal();
 }
 
-function takeComputerTurn() {
-  computerMove();
-  return claimLetter("computer");
-}
-
 function startFreshBoard(message) {
+  lastScore = null;
   marks.fill(null);
-  computerMove();
   render();
   status.textContent = message;
 }
+
+nextLetter.addEventListener("click", () => {
+  if (!lastScore || winner) return;
+  startFreshBoard("New board. Both sides keep their letters. You go first.");
+  cells[0].focus({ preventScroll: true });
+});
 
 function completeBoardReset() {
   if (boardResetTimer === null) return;
   clearTimeout(boardResetTimer);
   boardResetTimer = null;
   if (boardFullDialog.open) boardFullDialog.close();
-  startFreshBoard("No more moves on the last board. Board cleared. Both sides keep their letters. The computer went first.");
+  startFreshBoard("No more moves on the last board. Board cleared. Both sides keep their letters. You go first.");
   cells[marks.findIndex((mark) => !mark)]?.focus({ preventScroll: true });
 }
 
@@ -220,7 +256,7 @@ boardFullDialog.addEventListener("cancel", (event) => {
 
 cells.forEach((cell, index) => {
   cell.addEventListener("click", () => {
-    if (winner || boardResetTimer !== null) return;
+    if (winner || lastScore || boardResetTimer !== null) return;
     if (marks[index]?.side === "player") {
       // Repositioning your own mark is allowed; a replacement placement uses a turn.
       marks[index] = null;
@@ -233,14 +269,14 @@ cells.forEach((cell, index) => {
       return;
     }
     marks[index] = { side: "player", symbol: selectedSymbol };
-    const earned = claimLetter("player");
-    if (winner) {
-      finishRound();
+    const earned = claimLetter("player", index);
+    if (earned) {
+      showScore(earned);
       return;
     }
-    const computerEarned = takeComputerTurn();
-    if (winner) {
-      finishRound();
+    const computerEarned = claimLetter("computer", computerMove());
+    if (computerEarned) {
+      showScore(computerEarned);
       return;
     }
     render();
@@ -248,15 +284,13 @@ cells.forEach((cell, index) => {
       showBoardFull();
       return;
     }
-    status.textContent = computerEarned ? "The computer collected " + computerEarned + ". New board. You go first."
-      : earned ? "You collected " + earned + ". New board. The computer went first."
-      : "Your turn. Build a straight line with your own shapes.";
+    status.textContent = "Your turn. Build a straight line with your own shapes.";
   });
 });
 
 clearButton.addEventListener("click", () => {
-  if (winner || boardResetTimer !== null) return;
-  startFreshBoard("Board cleared. Both sides keep their letters. The computer went first.");
+  if (winner || lastScore || boardResetTimer !== null) return;
+  startFreshBoard("Board cleared. Both sides keep their letters. You go first.");
 });
 
 function startGame() {
@@ -267,6 +301,7 @@ function startGame() {
   }
   marks.fill(null);
   winner = null;
+  lastScore = null;
   selectedSymbol = ".";
   for (const [symbol, control] of controls) control.setAttribute("aria-pressed", String(symbol === selectedSymbol));
   renderProgress();

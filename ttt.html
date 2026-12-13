@@ -14,10 +14,10 @@
     
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
     <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="TictactoeFiles/tictactoe.css?v=1.5.2">
+    <link rel="stylesheet" href="TictactoeFiles/tictactoe.css?v=1.5.3">
     <title>MCLA v1.5 | Morse Code Tic Tac Toe</title>
-    <script src="TictactoeFiles/Alphabetconvert.js?v=1.5.2" defer></script>
-    <script src="TictactoeFiles/tictactoe.js?v=1.5.2" defer></script>
+    <script src="TictactoeFiles/Alphabetconvert.js?v=1.5.3" defer></script>
+    <script src="TictactoeFiles/tictactoe.js?v=1.5.3" defer></script>
 </head>
 
 <body id="section1">
@@ -26,7 +26,7 @@
       <a class="brand" href="index.html"><img src="assets/pictures/LogoText.png" alt="Morse Code Learning Academy" width="166" height="64"></a>
       <div class="site-nav-links">
         <a class="btn btn-danger" href="index.html">Home</a>
-        <a class="btn btn-info" href="ttt.html?v=1.5.2" aria-current="page">Tic Tac Toe</a>
+        <a class="btn btn-info" href="ttt.html?v=1.5.3" aria-current="page">Tic Tac Toe</a>
       </div>
     </nav>
   </header>
@@ -74,6 +74,10 @@
           <button type="button" class="cellBOne" data-cell aria-label="Row 4, column 3, empty"></button>
           <button type="button" class="cellBOne" data-cell aria-label="Row 4, column 4, empty"></button>
         </div>
+        <div id="letter-confirmation" class="letter-confirmation" hidden>
+          <p id="earned-letter-detail"></p>
+          <button id="next-letter" type="button" class="btn btn-dark" aria-describedby="earned-letter-detail">Next letter</button>
+        </div>
         <div id="buttonChoice" role="group" aria-label="Choose a shape">
           <button id="circleButton" type="button" class="btn btn-dark" aria-pressed="true"><span aria-hidden="true">•</span> Circle</button>
           <button id="dashButton" type="button" class="btn btn-dark" aria-pressed="false"><span aria-hidden="true">—</span> Dash</button>
@@ -98,7 +102,7 @@
         <ol class="play-steps">
           <li><strong>Build a code.</strong> Place four of your own shapes in a row, column, or diagonal. Read rows left to right, and columns and diagonals from the top down. Use square symbols to pad short codes.</li>
           <li><strong>Block the computer.</strong> Take an empty spot in the computer’s line to block it. A blocked line stays on the board. You can start another line in empty spots. Mixed colors never count.</li>
-          <li><strong>Collect letters.</strong> A match adds a letter to that side’s box. Between letters, the board clears and the other side goes first. If the board fills, you’ll see a notice and the board will clear automatically. Both sides keep their letters. The final board stays up until you play again.</li>
+          <li><strong>Collect letters.</strong> A match adds a letter to that side’s box. The four matching shapes stay highlighted until you tap Next letter. You always make the first move on a fresh board. If the board fills, you’ll see a notice and the board will clear automatically. Both sides keep their letters. The final board stays up until you play again.</li>
         </ol>
       </section>
     </div>

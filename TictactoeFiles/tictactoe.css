@@ -79,3 +79,9 @@
 .player-palette label { margin: 0; font-weight: 700; }
 .player-palette select { min-height: 44px; padding: .28rem .55rem; border: 1px solid #28444a; border-left: .35rem solid var(--player-color); border-radius: .35rem; color: #142f32; background-color: #fff; }
 .computer-color { font-weight: 700; }
+
+/* Keep the four scoring marks visible until the player advances. */
+.cellBOne.scoring-cell { outline: 3px solid #c77700; outline-offset: -5px; }
+.letter-confirmation { margin: .6rem 0; padding: .65rem; border: 2px solid #c77700; border-radius: .65rem; background: #fff5d5; color: #142f32; text-align: center; }
+.letter-confirmation[hidden] { display: none; }
+.letter-confirmation p { margin: 0 0 .4rem; font-weight: bold; }
