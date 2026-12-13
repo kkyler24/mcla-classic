@@ -48,8 +48,8 @@
 #play-again[hidden] { display: none; }
 .cellBOne:disabled { opacity: 1; cursor: default; }
 
-#round-result { width: min(26rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); margin: auto; padding: 1.25rem; border: 2px solid #28444a; border-radius: .85rem; background: #f3fffc; color: #142f32; text-align: center; }
-#round-result::backdrop { background: rgb(11 35 41 / .65); }
+#round-result, #board-full { width: min(26rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); margin: auto; padding: 1.25rem; border: 2px solid #28444a; border-radius: .85rem; background: #f3fffc; color: #142f32; text-align: center; }
+#round-result::backdrop, #board-full::backdrop { background: rgb(11 35 41 / .65); }
 #round-result h2, #round-result p, .result-actions { position: relative; }
 .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
 .result-actions .btn { min-height: 44px; }

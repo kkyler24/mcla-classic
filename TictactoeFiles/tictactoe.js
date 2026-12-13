@@ -17,6 +17,10 @@ const sides = {
 const status = document.getElementById("letter-status");
 const clearButton = document.getElementById("clear-board");
 const againButton = document.getElementById("play-again");
+const boardFullDialog = document.getElementById("board-full");
+const freshBoardButton = document.getElementById("fresh-board");
+let boardResetTimer = null;
+
 const resultDialog = document.getElementById("round-result");
 const resultReplay = document.getElementById("result-replay");
 const resultDismiss = document.getElementById("result-dismiss");
@@ -185,9 +189,38 @@ function takeComputerTurn() {
   return claimLetter("computer");
 }
 
+function startFreshBoard(message) {
+  marks.fill(null);
+  computerMove();
+  render();
+  status.textContent = message;
+}
+
+function completeBoardReset() {
+  if (boardResetTimer === null) return;
+  clearTimeout(boardResetTimer);
+  boardResetTimer = null;
+  if (boardFullDialog.open) boardFullDialog.close();
+  startFreshBoard("No more moves on the last board. Board cleared. Both sides keep their letters. The computer went first.");
+  cells[marks.findIndex((mark) => !mark)]?.focus({ preventScroll: true });
+}
+
+function showBoardFull() {
+  if (boardResetTimer !== null) return;
+  status.textContent = "No more moves! A fresh board is coming. Both sides keep their letters.";
+  boardResetTimer = setTimeout(completeBoardReset, 4000);
+  if (typeof boardFullDialog.showModal === "function") boardFullDialog.showModal();
+}
+
+freshBoardButton.addEventListener("click", completeBoardReset);
+boardFullDialog.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  completeBoardReset();
+});
+
 cells.forEach((cell, index) => {
   cell.addEventListener("click", () => {
-    if (winner) return;
+    if (winner || boardResetTimer !== null) return;
     if (marks[index]?.side === "player") {
       // Repositioning your own mark is allowed; a replacement placement uses a turn.
       marks[index] = null;
@@ -196,9 +229,7 @@ cells.forEach((cell, index) => {
       return;
     }
     if (marks[index]) {
-      status.textContent = marks.every(Boolean)
-        ? "Board full. Clear it to start a fresh board. Both sides keep their letters."
-        : "That square belongs to the computer. Choose an empty one.";
+      status.textContent = "That square belongs to the computer. Choose an empty one.";
       return;
     }
     marks[index] = { side: "player", symbol: selectedSymbol };
@@ -213,19 +244,19 @@ cells.forEach((cell, index) => {
       return;
     }
     render();
+    if (marks.every(Boolean)) {
+      showBoardFull();
+      return;
+    }
     status.textContent = computerEarned ? "The computer collected " + computerEarned + ". New board. You go first."
       : earned ? "You collected " + earned + ". New board. The computer went first."
-      : marks.every(Boolean) ? "Board full. Clear it to start a fresh board. Both sides keep their letters."
       : "Your turn. Build a straight line with your own shapes.";
   });
 });
 
 clearButton.addEventListener("click", () => {
-  if (winner) return;
-  marks.fill(null);
-  computerMove();
-  render();
-  status.textContent = "Board cleared. Both sides keep their letters. The computer went first.";
+  if (winner || boardResetTimer !== null) return;
+  startFreshBoard("Board cleared. Both sides keep their letters. The computer went first.");
 });
 
 function startGame() {
