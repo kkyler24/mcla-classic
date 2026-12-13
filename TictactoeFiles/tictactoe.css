@@ -85,3 +85,23 @@
 .letter-confirmation { margin: .6rem 0; padding: .65rem; border: 2px solid #c77700; border-radius: .65rem; background: #fff5d5; color: #142f32; text-align: center; }
 .letter-confirmation[hidden] { display: none; }
 .letter-confirmation p { margin: 0 0 .4rem; font-weight: bold; }
+
+/* Position the SVG above the marks. It shares the 4×4 board's dimensions. */
+.BoardOne { position: relative; }
+.scoring-strike { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.scoring-strike[hidden] { display: none; }
+.scoring-strike line { stroke-linecap: round; }
+.scoring-strike-edge { stroke: #173337; stroke-width: 9px; }
+.scoring-strike-center { stroke: #ffcd5f; stroke-width: 5px; }
+
+/* Strike only the newly collected code tile; previously collected tiles keep their static strike. */
+.code-just-collected { position: relative; text-decoration: none; }
+.code-just-collected::after { content: ""; position: absolute; inset-inline: .3rem; top: 50%; border-top: .18em solid currentColor; pointer-events: none; }
+
+/* Tune timing here. Reduced-motion users see both completed lines immediately. */
+@media (prefers-reduced-motion: no-preference) {
+  .scoring-strike line { stroke-dasharray: 1; animation: scoring-draw .55s ease-out both; }
+  .code-just-collected::after { transform-origin: left; animation: code-strike .55s ease-out both; }
+}
+@keyframes scoring-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes code-strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }

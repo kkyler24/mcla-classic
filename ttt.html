@@ -14,10 +14,10 @@
     
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
     <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="TictactoeFiles/tictactoe.css?v=1.5.3">
+    <link rel="stylesheet" href="TictactoeFiles/tictactoe.css?v=1.5.4">
     <title>MCLA v1.5 | Morse Code Tic Tac Toe</title>
-    <script src="TictactoeFiles/Alphabetconvert.js?v=1.5.3" defer></script>
-    <script src="TictactoeFiles/tictactoe.js?v=1.5.3" defer></script>
+    <script src="TictactoeFiles/Alphabetconvert.js?v=1.5.4" defer></script>
+    <script src="TictactoeFiles/tictactoe.js?v=1.5.4" defer></script>
 </head>
 
 <body id="section1">
@@ -26,7 +26,7 @@
       <a class="brand" href="index.html"><img src="assets/pictures/LogoText.png" alt="Morse Code Learning Academy" width="166" height="64"></a>
       <div class="site-nav-links">
         <a class="btn btn-danger" href="index.html">Home</a>
-        <a class="btn btn-info" href="ttt.html?v=1.5.3" aria-current="page">Tic Tac Toe</a>
+        <a class="btn btn-info" href="ttt.html?v=1.5.4" aria-current="page">Tic Tac Toe</a>
       </div>
     </nav>
   </header>
@@ -73,6 +73,11 @@
           <button type="button" class="cellBOne" data-cell aria-label="Row 4, column 2, empty"></button>
           <button type="button" class="cellBOne" data-cell aria-label="Row 4, column 3, empty"></button>
           <button type="button" class="cellBOne" data-cell aria-label="Row 4, column 4, empty"></button>
+          <!-- The scoring overlay sits over the grid without catching taps. Its units match the four rows and columns. -->
+          <svg id="scoring-strike" class="scoring-strike" viewBox="0 0 4 4" preserveAspectRatio="none" aria-hidden="true" hidden>
+            <line class="scoring-strike-edge" pathLength="1" vector-effect="non-scaling-stroke"></line>
+            <line class="scoring-strike-center" pathLength="1" vector-effect="non-scaling-stroke"></line>
+          </svg>
         </div>
         <div id="letter-confirmation" class="letter-confirmation" hidden>
           <p id="earned-letter-detail"></p>

@@ -53,6 +53,8 @@ let lastScore = null;
 const scorePanel = document.getElementById("letter-confirmation");
 const scoreDetail = document.getElementById("earned-letter-detail");
 const nextLetter = document.getElementById("next-letter");
+const strikeOverlay = document.getElementById("scoring-strike");
+const strikeLines = strikeOverlay.querySelectorAll("line");
 
 const playerColor = document.getElementById("player-color");
 playerColor.addEventListener("change", () => {
@@ -88,7 +90,8 @@ function render() {
   for (const [, control] of controls) control.disabled = Boolean(lastScore || winner);
 }
 
-function renderProgress() {
+// Pass the latest score only when a letter is earned, so older tiles don't animate again.
+function renderProgress(score = null) {
   for (const side of Object.values(sides)) {
     side.score.textContent = side.progress.filter(({ collected }) => collected).length + " / " + targetWord.length;
     side.letters.replaceChildren(...side.progress.map(({ letter, collected }) => {
@@ -98,9 +101,10 @@ function renderProgress() {
       tile.setAttribute("aria-label", collected ? letter.toUpperCase() : "Letter not yet collected");
       return tile;
     }));
-    side.codes.replaceChildren(...side.progress.map(({ code, collected }) => {
+    side.codes.replaceChildren(...side.progress.map(({ code, collected }, index) => {
       const tile = document.createElement("span");
       tile.className = collected ? "code-tile code-collected" : "code-tile";
+      if (score && side === sides[score.side] && index === score.index) tile.classList.add("code-just-collected");
       tile.textContent = formatCode(code) + (collected ? " ✓" : "");
       tile.setAttribute("aria-label", Array.from(code, (symbol) => names[symbol]).join(", ") + (collected ? ", matched" : ""));
       return tile;
@@ -173,8 +177,7 @@ function claimLetter(side, placedIndex) {
     if (!match) continue;
     match.collected = true;
     if (sides[side].progress.every(({ collected }) => collected)) winner = side;
-    renderProgress();
-    return { side, line, code, letter: match.letter.toUpperCase() };
+    return { side, line, code, letter: match.letter.toUpperCase(), index: sides[side].progress.indexOf(match) };
   }
   return null;
 }
@@ -194,8 +197,30 @@ function scoreMessage({ side, line, code, letter }) {
   return who + letter + " (" + formatCode(code) + ") on " + lineName(line) + ".";
 }
 
+// Draw from the first scoring square to the last, following the same direction as Morse reading.
+function showBoardStrike(line) {
+  const center = (index) => [index % 4 + 0.5, Math.floor(index / 4) + 0.5];
+  const [x1, y1] = center(line[0]);
+  const [x2, y2] = center(line[line.length - 1]);
+  // Extend slightly past each center so the end marks are visibly crossed out, too.
+  const pad = 0.24;
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  const dx = pad * (x2 - x1) / length;
+  const dy = pad * (y2 - y1) / length;
+  for (const stroke of strikeLines) {
+    stroke.setAttribute("x1", x1 - dx);
+    stroke.setAttribute("y1", y1 - dy);
+    stroke.setAttribute("x2", x2 + dx);
+    stroke.setAttribute("y2", y2 + dy);
+  }
+  strikeOverlay.removeAttribute("hidden");
+}
+
+// Keep the scored board visible. The last letter still opens the win/loss dialog.
 function showScore(score) {
   lastScore = score;
+  renderProgress(score);
+  showBoardStrike(score.line);
   if (winner) {
     finishRound();
     return;
@@ -219,8 +244,12 @@ function finishRound() {
   resultDialog.showModal();
 }
 
+// Clear the board and its strike, but keep both players' collected letters.
+// Never call computerMove here: the player always opens a fresh board.
 function startFreshBoard(message) {
   lastScore = null;
+  strikeOverlay.setAttribute("hidden", "");
+  document.querySelector(".code-just-collected")?.classList.remove("code-just-collected");
   marks.fill(null);
   render();
   status.textContent = message;
@@ -244,6 +273,7 @@ function completeBoardReset() {
 function showBoardFull() {
   if (boardResetTimer !== null) return;
   status.textContent = "No more moves! A fresh board is coming. Both sides keep their letters.";
+  // Adjust this delay (in milliseconds) to change how long the full-board notice stays up.
   boardResetTimer = setTimeout(completeBoardReset, 4000);
   if (typeof boardFullDialog.showModal === "function") boardFullDialog.showModal();
 }
@@ -293,7 +323,9 @@ clearButton.addEventListener("click", () => {
   startFreshBoard("Board cleared. Both sides keep their letters. You go first.");
 });
 
+// Replay starts a new word and removes the scoring line from the previous game.
 function startGame() {
+  strikeOverlay.setAttribute("hidden", "");
   const nextWords = secondGradeSW.filter((word) => word !== targetWord);
   targetWord = nextWords[Math.floor(Math.random() * nextWords.length)] ?? targetWord;
   for (const side of Object.values(sides)) {
