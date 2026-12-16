@@ -15,12 +15,15 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
     <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="TictactoeFiles/tictactoe.css?v=1.5.4">
+    <link rel="stylesheet" href="TictactoeFiles/ocean.css?v=1">
+    <script src="TictactoeFiles/ocean.js?v=1" defer></script>
     <title>MCLA v1.5 | Morse Code Tic Tac Toe</title>
     <script src="TictactoeFiles/Alphabetconvert.js?v=1.5.4" defer></script>
     <script src="TictactoeFiles/tictactoe.js?v=1.5.4" defer></script>
 </head>
 
-<body id="section1">
+<body id="section1" class="ocean-page">
+  <div class="ocean-backdrop" aria-hidden="true"></div>
   <header class="site-header">
     <nav class="site-nav" aria-label="Main navigation">
       <a class="brand" href="index.html"><img src="assets/pictures/LogoText.png" alt="Morse Code Learning Academy" width="166" height="64"></a>
@@ -94,6 +97,7 @@
           <p class="letter-help">Computer line: <output id="computer-code">None yet</output></p>
         </div>
         <button id="clear-board" type="button" class="btn btn-light clear-board">Clear board</button>
+        <button id="wave-toggle" type="button" class="btn btn-link" hidden>Pause waves</button>
         <button id="play-again" type="button" class="btn btn-light clear-board" hidden>Play again</button>
       </div>
       <section class="game-key" aria-labelledby="symbol-key">
@@ -133,26 +137,8 @@
             <div class="footer-above">
                 <div class="blank-flex-container-1"></div>
                 <div id="footerFlex" class="footer-flex-container-main">
-                    <h3 id="textChange">Follow the action with Us!</h3>
-                    <ul id="linksColor" class="list-inline" >
-                        <li>
-                            <a href="https://www.instagram.com" aria-label="Instagram" class="btn-social btn-outline"><i
-                                    class="fa fa-fw fa-instagram"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://twitter.com" aria-label="Twitter" class="btn-social btn-outline"><i
-                                    class="fa fa-fw fa-twitter"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://www.linkedin.com" aria-label="LinkedIn" class="btn-social btn-outline"><i
-                                    class="fa fa-fw fa-linkedin"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://github.com" aria-label="GitHub" class="btn-social btn-outline"><i
-                                    class="fa fa-fw fa-github"></i></a>
-                        </li>
-                    </ul>
-                    <p><a href="https://github.com/kkyler24/mcla-classic">Source code</a></p>
+
+                    <a href="https://www.linkedin.com/in/ky-k-a723b932/" aria-label="Ky Kyler on LinkedIn" class="btn-social btn-outline"><i class="fa fa-fw fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
                 </div>
                 <div class="blank-flex-container-2"></div>
     
